@@ -1,6 +1,7 @@
 package ecom.apis.service;
 
 import ecom.apis.common.PaymentProviderException;
+import ecom.apis.common.ResourceNotFoundException;
 import ecom.apis.payment.PaymentGateway;
 import java.math.BigDecimal;
 import java.util.List;
@@ -67,6 +68,29 @@ public class PaymentService {
             """,
             response.providerPaymentId(), response.checkoutUrl(), attempt.get("id"));
         return jdbcTemplate.queryForMap("SELECT * FROM payments WHERE id = ?", attempt.get("id"));
+    }
+
+    public List<Map<String, Object>> listPayments(long orderId, long userId, boolean isAdmin) {
+        Boolean canView = jdbcTemplate.queryForObject(
+            """
+            SELECT EXISTS (
+                SELECT 1 FROM orders
+                WHERE id = ? AND (buyer_id = ? OR seller_id = ? OR ? = TRUE)
+            )
+            """,
+            Boolean.class,
+            orderId, userId, userId, isAdmin);
+        if (!Boolean.TRUE.equals(canView)) {
+            throw new ResourceNotFoundException("Order not found");
+        }
+        return jdbcTemplate.queryForList(
+            """
+            SELECT id, order_id, provider, provider_payment_id, amount, currency, status,
+                   paid_at, created_at, checkout_url
+            FROM payments WHERE order_id = ?
+            ORDER BY created_at DESC
+            """,
+            orderId);
     }
 
     public void processWebhook(String provider, HttpHeaders headers, String body) {
