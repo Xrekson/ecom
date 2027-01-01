@@ -1,0 +1,36 @@
+meta {
+  name: Add Buyer Shipping Address
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/users/me/addresses
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{buyerToken}}
+}
+
+body:json {
+  {
+    "addressType": "SHIPPING",
+    "recipientName": "Buyer Seed",
+    "phone": "+919800000003",
+    "addressLine1": "123 Market Street",
+    "addressLine2": "Apt 4B",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "postalCode": "560001",
+    "countryCode": "IN",
+    "isDefault": true
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.id) {
+    bru.setEnvVar("addressId", res.body.id);
+  }
+}

@@ -1,0 +1,11 @@
+meta {
+  name: List Published Products
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products?status=PUBLISHED&page=0&size=20
+  body: none
+  auth: none
+}

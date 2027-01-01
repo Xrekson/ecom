@@ -1,0 +1,26 @@
+meta {
+  name: Batch Publish Draft Products
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/products/batch/publish
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{sellerToken}}
+}
+
+body:json {
+  [
+    {{draftProductId}}
+  ]
+}
+
+docs {
+  Publishes an array of DRAFT product IDs using Spring Batch.
+  Replace {{draftProductId}} (or add more IDs) from the response of "List Draft Products".
+}

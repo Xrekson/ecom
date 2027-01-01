@@ -1,0 +1,15 @@
+meta {
+  name: Get Buyer Bid History
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/users/me/bids?page=0&size=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{buyerToken}}
+}

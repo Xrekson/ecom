@@ -1,0 +1,31 @@
+meta {
+  name: Place Bid on Active Auction
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/auctions/{{auctionId}}/bids
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{buyerToken}}
+}
+
+body:json {
+  {
+    "amount": 135.00,
+    "requestId": "{{bidRequestId}}"
+  }
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+  bru.setVar("bidRequestId", uuid);
+}

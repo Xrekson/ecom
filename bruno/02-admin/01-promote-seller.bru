@@ -1,0 +1,21 @@
+meta {
+  name: Promote Seller Role
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/admin/users/{{sellerId}}/role
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "roleCode": "SELLER"
+  }
+}

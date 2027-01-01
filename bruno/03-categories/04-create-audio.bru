@@ -1,0 +1,31 @@
+meta {
+  name: Create Audio Category
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "parentId": {{electronicsCategoryId}},
+    "name": "Audio",
+    "slug": "audio",
+    "description": "Headphones, turntables, and speakers",
+    "isActive": true
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.id) {
+    bru.setEnvVar("audioCategoryId", res.body.id);
+  }
+}

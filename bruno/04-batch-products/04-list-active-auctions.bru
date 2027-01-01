@@ -1,0 +1,17 @@
+meta {
+  name: List Active Auctions
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/auctions?status=ACTIVE&page=0&size=20
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.items && res.body.items.length > 0) {
+    bru.setEnvVar("auctionId", res.body.items[0].id);
+  }
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Register Admin User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{adminUsername}}",
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}",
+    "firstName": "Admin",
+    "lastName": "Seed",
+    "phone": "+919800000001"
+  }
+}
+
+docs {
+  Registers the seed admin account as BUYER initially.
+  After running 01-auth, promote this user to ADMIN in PostgreSQL:
+  UPDATE users SET role_id = (SELECT id FROM roles WHERE code = 'ADMIN') WHERE username = 'admin_seed';
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Login Seller
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{sellerUsername}}",
+    "password": "{{sellerPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.accessToken) {
+    bru.setEnvVar("sellerToken", res.body.accessToken);
+  }
+}

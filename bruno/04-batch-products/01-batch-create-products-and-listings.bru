@@ -1,0 +1,105 @@
+meta {
+  name: Batch Create Products and Listings
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/products/batch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{sellerToken}}
+}
+
+body:json {
+  [
+    {
+      "categoryId": {{camerasCategoryId}},
+      "title": "Canon AE-1 35mm Film Camera",
+      "slug": "canon-ae-1-35mm-film-camera",
+      "description": "Clean vintage Canon AE-1 with 50mm f/1.8 lens",
+      "condition": "USED",
+      "brand": "Canon",
+      "model": "AE-1",
+      "startingPrice": 120.00,
+      "minimumIncrement": 10.00,
+      "reservePrice": 150.00,
+      "buyNowPrice": 280.00,
+      "startTime": "{{activeStartTime}}",
+      "endTime": "{{endTime}}"
+    },
+    {
+      "categoryId": {{camerasCategoryId}},
+      "title": "Sony A7 IV Mirrorless Body",
+      "slug": "sony-a7-iv-mirrorless-body",
+      "description": "Low shutter count, original box and charger",
+      "condition": "LIKE_NEW",
+      "brand": "Sony",
+      "model": "A7 IV",
+      "startingPrice": 1500.00,
+      "minimumIncrement": 25.00,
+      "reservePrice": 1650.00,
+      "buyNowPrice": 2200.00,
+      "startTime": "{{activeStartTime}}",
+      "endTime": "{{endTime}}"
+    },
+    {
+      "categoryId": {{watchesCategoryId}},
+      "title": "Seiko SKX007 Automatic Diver",
+      "slug": "seiko-skx007-automatic-diver",
+      "description": "Classic discontinued diver on jubilee bracelet",
+      "condition": "USED",
+      "brand": "Seiko",
+      "model": "SKX007",
+      "startingPrice": 200.00,
+      "minimumIncrement": 15.00,
+      "reservePrice": null,
+      "buyNowPrice": 420.00,
+      "startTime": "{{scheduledStartTime}}",
+      "endTime": "{{endTime}}"
+    },
+    {
+      "categoryId": {{audioCategoryId}},
+      "title": "Sennheiser HD 650 Open-Back Headphones",
+      "slug": "sennheiser-hd-650-open-back",
+      "description": "Audiophile reference headphones with fresh earpads",
+      "condition": "REFURBISHED",
+      "brand": "Sennheiser",
+      "model": "HD 650",
+      "startingPrice": 180.00,
+      "minimumIncrement": 10.00,
+      "reservePrice": 220.00,
+      "buyNowPrice": 340.00,
+      "startTime": "{{activeStartTime}}",
+      "endTime": "{{endTime}}"
+    },
+    {
+      "categoryId": {{electronicsCategoryId}},
+      "title": "Vintage Mechanical Keyboard (Draft)",
+      "slug": "vintage-mechanical-keyboard-draft",
+      "description": "Product-only item without auction listing",
+      "condition": "FOR_PARTS",
+      "brand": "IBM",
+      "model": "Model M",
+      "startingPrice": null,
+      "minimumIncrement": null,
+      "reservePrice": null,
+      "buyNowPrice": null,
+      "startTime": null,
+      "endTime": null
+    }
+  ]
+}
+
+script:pre-request {
+  const now = Date.now();
+  const activeStart = new Date(now - 5 * 60 * 1000).toISOString();
+  const scheduledStart = new Date(now + 2 * 60 * 60 * 1000).toISOString();
+  const end = new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString();
+  bru.setVar("activeStartTime", activeStart);
+  bru.setVar("scheduledStartTime", scheduledStart);
+  bru.setVar("endTime", end);
+}

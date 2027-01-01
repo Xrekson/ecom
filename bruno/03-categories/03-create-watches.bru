@@ -1,0 +1,31 @@
+meta {
+  name: Create Watches Category
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "parentId": null,
+    "name": "Watches",
+    "slug": "watches",
+    "description": "Vintage and modern wristwatches",
+    "isActive": true
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.id) {
+    bru.setEnvVar("watchesCategoryId", res.body.id);
+  }
+}

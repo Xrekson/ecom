@@ -1,0 +1,31 @@
+meta {
+  name: Create Electronics Category
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "parentId": null,
+    "name": "Electronics",
+    "slug": "electronics",
+    "description": "Consumer electronics and gadgets",
+    "isActive": true
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.id) {
+    bru.setEnvVar("electronicsCategoryId", res.body.id);
+  }
+}
